@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8fa">
+    <meta name="description" content="A consent-first device location dashboard demo.">
+    <title>Overview · Waypoint</title>
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://tile.openstreetmap.org">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="main.css">
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script defer src="app.js"></script>
+</head>
+<body class="dashboard-body">
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="dashboard.html" aria-label="Waypoint home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                </span>
+                <span>waypoint<span class="brand-period">.</span></span>
+            </a>
+            <div class="workspace-label">WORKSPACE</div>
+            <nav class="side-nav" aria-label="Main navigation">
+                <a class="side-link is-active" href="#overview"><span class="nav-icon">⌂</span>Overview</a>
+                <a class="side-link" href="#devices"><span class="nav-icon">▣</span>My devices<span class="nav-count" id="device-count">0</span></a>
+                <a class="side-link" href="#history"><span class="nav-icon">◷</span>Location history</a>
+                <a class="side-link" href="#places"><span class="nav-icon">◎</span>Safe places</a>
+            </nav>
+            <div class="sidebar-spacer"></div>
+            <div class="privacy-card">
+                <span class="privacy-icon" aria-hidden="true">⌑</span>
+                <strong>Your location, your call.</strong>
+                <p>Location is shared only while you choose to share it.</p>
+            </div>
+            <a class="side-link settings-link" href="#settings"><span class="nav-icon">⚙</span>Settings</a>
+            <div class="sidebar-profile">
+                <span class="avatar" id="profile-avatar">W</span>
+                <span class="profile-copy"><strong id="profile-name">Your account</strong><small>Personal workspace</small></span>
+                <button class="icon-button logout-button" type="button" data-logout aria-label="Sign out" title="Sign out">↗</button>
+            </div>
+        </aside>
+
+        <div class="main-column">
+            <header class="topbar">
+                <button class="icon-button mobile-menu-button" type="button" id="mobile-menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+                <div class="breadcrumb"><span>Workspace</span><span class="crumb-divider">/</span><strong>Overview</strong></div>
+                <div class="topbar-actions">
+                    <span class="secure-label"><span class="secure-dot"></span>Private workspace</span>
+                    <button class="theme-switch" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Switch to dark mode"><span class="theme-switch-icon">☼</span><span class="theme-switch-knob"></span></button>
+                    <button class="profile-mini" type="button" aria-label="Account profile"><span class="avatar avatar-small" id="top-avatar">W</span></button>
+                </div>
+            </header>
+
+            <main class="dashboard-content">
+                <section id="overview" class="overview-section">
+                    <div class="welcome-row">
+                        <div>
+                            <p class="eyebrow"><span class="eyebrow-dot"></span>YOUR PRIVATE DASHBOARD</p>
+                            <h1>Everything in its place<span class="heading-period">.</span></h1>
+                            <p class="welcome-subtitle">A calm, clear view of the devices you own and manage.</p>
+                        </div>
+                        <button class="button button-primary" type="button" data-open-device>
+                            <span class="button-plus">＋</span> Add a device
+                        </button>
+                    </div>
+
+                    <div class="stats-grid" aria-label="Device summary">
+                        <article class="stat-card">
+                            <span class="stat-icon stat-icon-orange">▣</span>
+                            <div><p>Registered devices</p><strong id="stat-devices">0</strong><small>Owned by you</small></div>
+                            <span class="stat-trend">↗</span>
+                        </article>
+                        <article class="stat-card">
+                            <span class="stat-icon stat-icon-green">●</span>
+                            <div><p>Sharing location</p><strong id="stat-online">0</strong><small>With your permission</small></div>
+                            <span class="stat-live"><i></i> LIVE</span>
+                        </article>
+                        <article class="stat-card">
+                            <span class="stat-icon stat-icon-blue">◎</span>
+                            <div><p>Safe places</p><strong id="stat-places">0</strong><small>Geofences on this device</small></div>
+                            <span class="stat-trend">⌖</span>
+                        </article>
+                        <article class="stat-card stat-card-note">
+                            <span class="stat-icon stat-icon-violet">✳</span>
+                            <div><p>Privacy status</p><strong class="privacy-stat">In your hands</strong><small>No location shared by default</small></div>
+                        </article>
+                    </div>
+
+                    <div class="section-heading map-section-heading">
+                        <div><h2>Live map</h2><p>Only devices actively sharing their location appear here.</p></div>
+                        <span class="map-live-label"><span class="live-pulse"></span> LIVE MAP</span>
+                    </div>
+                    <div class="map-layout">
+                        <section class="map-card" aria-label="Device location map">
+                            <div id="map" role="application" aria-label="Map showing your own devices"></div>
+                            <div class="map-attribution-note">Map tiles from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>; map views may reveal your IP and viewed area.</div>
+                            <div class="map-floating-controls">
+                                <button class="map-control" type="button" id="my-location" title="Locate this device" aria-label="Locate this device">⌖</button>
+                                <span class="map-control-divider"></span>
+                                <button class="map-control" type="button" id="zoom-in" title="Zoom in" aria-label="Zoom in">＋</button>
+                                <button class="map-control" type="button" id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+                            </div>
+                            <div class="map-top-controls">
+                                <button class="map-pill active" id="street-layer" type="button">Street</button>
+                                <button class="map-pill" id="satellite-layer" type="button">Satellite</button>
+                                <button class="map-pill traffic-toggle" id="traffic-toggle" type="button" aria-pressed="false"><span>⌁</span> Traffic</button>
+                            </div>
+                            <div class="map-empty-state" id="map-empty">
+                                <span class="empty-map-icon">⌖</span>
+                                <strong>Your map, your choice</strong>
+                                <p>Select your device, then choose <b>Start sharing</b> to see its location.</p>
+                                <button class="button button-primary button-small" type="button" id="map-start-sharing">Start sharing</button>
+                            </div>
+                            <div class="map-legend"><span class="legend-dot"></span> Your device <span class="legend-divider"></span><span class="legend-ring"></span> Safe place</div>
+                        </section>
+                        <aside class="device-panel">
+                            <div class="panel-heading"><div><h3>Your devices</h3><p id="device-panel-caption">Only your registered devices</p></div><button class="text-button" type="button" data-open-device>＋ Add</button></div>
+                            <div id="device-list" class="device-list"></div>
+                            <div id="device-empty" class="device-empty">
+                                <span class="device-empty-icon">▣</span>
+                                <strong>No devices yet</strong>
+                                <p>Add a device you own to get started.</p>
+                                <button class="text-button" type="button" data-open-device>Add your first device →</button>
+                            </div>
+                            <div class="selected-device-card hidden" id="selected-device-card">
+                                <div class="selected-device-title"><span class="selected-device-icon">▣</span><div><strong id="selected-name">Device</strong><span id="selected-type">Personal device</span></div><button class="icon-button more-button" id="device-menu" type="button" aria-label="Remove selected device">···</button></div>
+                                <div class="device-detail-grid"><div><span>STATUS</span><strong id="selected-status">Not sharing</strong></div><div><span>BATTERY</span><strong id="selected-battery">—</strong></div></div>
+                                <div class="last-seen-row"><span class="last-seen-dot"></span><span id="selected-updated">Location is off</span></div>
+                                <button class="button button-primary share-button" type="button" id="tracking-toggle">Start sharing</button>
+                                <p class="sharing-hint">Your browser will ask before location is used. Stop sharing any time.</p>
+                                <button class="button button-subtle emergency-button" type="button" id="emergency-locate">⌖ &nbsp; Locate my device</button>
+                                <div class="device-secondary-actions"><button class="button button-subtle" type="button" id="play-sound">♫ &nbsp; Play sound</button><button class="button button-subtle" type="button" id="set-fence">⊙ &nbsp; Safe place</button></div>
+                            </div>
+                            <div class="panel-footer"><span class="footer-shield">⌑</span><span>Only you can see your devices.<br>Location sharing is always opt-in.</span></div>
+                        </aside>
+                    </div>
+
+                    <div class="lower-grid">
+                        <section class="content-card" id="devices">
+                            <div class="section-heading compact-heading"><div><h2>My devices</h2><p>Devices registered to this account</p></div><button class="text-button" type="button" data-open-device>Manage devices →</button></div>
+                            <div class="device-table-wrap"><table class="device-table"><thead><tr><th>DEVICE</th><th>STATUS</th><th>LAST SEEN</th><th>BATTERY</th></tr></thead><tbody id="device-table-body"></tbody></table><div class="table-empty" id="table-empty">Your registered devices will appear here.</div></div>
+                        </section>
+                        <section class="content-card activity-card" id="history">
+                            <div class="section-heading compact-heading"><div><h2>Location history</h2><p>Recent updates from this browser</p></div><span class="history-range">TODAY</span></div>
+                            <div id="history-list" class="history-list"><div class="history-empty"><span>◷</span><p>No location history yet.<br>Start sharing to record updates on this device.</p></div></div>
+                        </section>
+                    </div>
+
+                    <section class="content-card places-card" id="places">
+                        <div class="section-heading compact-heading"><div><h2>Safe places</h2><p>Geofence alerts are checked locally while sharing is active.</p></div><button class="text-button" type="button" id="add-place">＋ Add a safe place</button></div>
+                        <div id="places-list" class="places-list"><span class="places-empty">Add a safe place while your device is sharing its location.</span></div>
+                    </section>
+                    <section class="content-card settings-card" id="settings">
+                        <div class="section-heading compact-heading"><div><h2>Privacy & notifications</h2><p>Choose what happens on this browser.</p></div></div>
+                        <div class="settings-row"><div class="settings-row-icon">♧</div><div><strong>Browser notifications</strong><p>Optional alerts while this dashboard is open. This demo does not send push notifications.</p></div><button class="button button-subtle" id="notifications-toggle" type="button">Enable notifications</button></div>
+                        <div class="privacy-notice"><strong>Prototype privacy note</strong><p>This static demo stores account and device data in this browser only; browser storage is not encrypted. It does not provide production authentication, Google sign-in, MFA, a server, encrypted cloud storage, cross-device sharing, or background tracking. Never use it to track someone without their clear, informed consent.</p></div>
+                    </section>
+                </section>
+                <footer class="page-footer"><span>Waypoint · A private device finder demo</span><span>Location access is always your choice.</span></footer>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="device-modal" role="presentation">
+        <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button type="button" class="modal-close icon-button" data-close-modal aria-label="Close dialog">×</button>
+            <div class="modal-symbol">＋</div>
+            <p class="eyebrow">YOUR DEVICES</p>
+            <h2 id="modal-title">Add a device</h2>
+            <p class="modal-description">Register a device you own. Location stays off until you explicitly start sharing from that device's browser.</p>
+            <form id="device-form">
+                <label for="device-name">Device name</label>
+                <input id="device-name" name="name" type="text" maxlength="40" placeholder="e.g. My phone" required>
+                <label for="device-type">Device type</label>
+                <select id="device-type" name="type"><option>Smartphone</option><option>Tablet</option><option>Laptop</option><option>Other</option></select>
+                <label class="consent-check"><input id="device-consent" type="checkbox" required><span>I own this device or have the owner's explicit permission to manage it.</span></label>
+                <div class="modal-actions"><button class="button button-subtle" type="button" data-close-modal>Cancel</button><button class="button button-primary" type="submit">Add device</button></div>
+            </form>
+        </section>
+    </div>
+    <div id="notification" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>

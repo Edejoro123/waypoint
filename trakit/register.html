@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8fa">
+    <title>Create account · Waypoint</title>
+    <link rel="stylesheet" href="main.css">
+    <script defer src="app.js"></script>
+</head>
+<body class="auth-body">
+    <header class="simple-header">
+        <a class="brand" href="index.html" aria-label="Waypoint home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span><span>waypoint<span class="brand-period">.</span></span></a>
+        <nav class="simple-nav" aria-label="Account navigation"><a href="index.html">Home</a><a href="login.html">Sign in</a><button class="theme-switch auth-theme" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Switch to dark mode"><span class="theme-switch-icon">☼</span><span class="theme-switch-knob"></span></button></nav>
+    </header>
+    <main class="auth-wrap">
+        <section class="auth-card">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> GET STARTED</p>
+            <h1>Create your workspace</h1>
+            <p class="auth-intro">Set up a local demo account for your personal device dashboard.</p>
+            <form class="auth-form" id="register-form">
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" autocomplete="new-password" minlength="8" aria-describedby="password-hint" required>
+                <small id="password-hint" class="auth-intro">Use at least 8 characters. Your password is hashed in this browser; this demo is not production-secure.</small>
+                <button class="button button-primary" type="submit">Create account <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="auth-switch">Already have an account? <a href="login.html">Sign in</a></p>
+        </section>
+    </main>
+    <div id="notification" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>
