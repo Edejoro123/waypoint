@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8fa">
+    <meta name="description" content="A modern, consent-first home for your personal devices.">
+    <title>Waypoint · Your devices, your choice</title>
+    <link rel="stylesheet" href="main.css">
+    <script defer src="app.js"></script>
+</head>
+<body class="auth-body">
+    <header class="simple-header">
+        <a class="brand" href="index.html" aria-label="Waypoint home">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+            <span>waypoint<span class="brand-period">.</span></span>
+        </a>
+        <nav class="simple-nav" aria-label="Account navigation">
+            <a href="login.html">Sign in</a>
+            <a class="button button-primary" href="register.html">Get started <span aria-hidden="true">→</span></a>
+            <button class="theme-switch auth-theme" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Switch to dark mode"><span class="theme-switch-icon">☼</span><span class="theme-switch-knob"></span></button>
+        </nav>
+    </header>
+    <main class="landing-main">
+        <section class="landing-hero">
+            <div class="landing-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> A MORE THOUGHTFUL DEVICE FINDER</p>
+                <h1>Your devices.<br>Your peace of mind<span class="heading-period">.</span></h1>
+                <p>One calm place for the devices you own. Location stays private until you choose to share it—and you can stop at any time.</p>
+                <div class="landing-actions">
+                    <a class="button button-primary" href="register.html">Create your workspace <span aria-hidden="true">→</span></a>
+                    <a class="button button-subtle" href="login.html">Sign in</a>
+                </div>
+                <div class="landing-trust"><span>⌑</span> No location is collected by default. You stay in control.</div>
+            </div>
+            <div class="preview-card" aria-label="Illustration of the Waypoint dashboard">
+                <div class="preview-map-lines"></div>
+                <span class="preview-map-label one">RIVERSIDE AVE</span>
+                <span class="preview-map-label two">PARK STREET</span>
+                <span class="preview-device-pin"><span>⌖</span></span>
+                <div class="preview-device-card"><span class="avatar">M</span><span class="preview-device-copy"><strong>My phone</strong><small>Location shared by you</small></span><span class="preview-status">● ONLINE</span></div>
+            </div>
+        </section>
+        <section class="feature-grid" aria-label="Waypoint features">
+            <article class="feature-card"><span>⌖</span><h2>One live map</h2><p>See your device on a clear map when you choose to share its location.</p></article>
+            <article class="feature-card"><span>◎</span><h2>Safe places</h2><p>Set an optional geofence and receive alerts while location sharing is active.</p></article>
+            <article class="feature-card"><span>⌑</span><h2>Privacy, by design</h2><p>No silent tracking. Browser permission is required and sharing can be stopped any time.</p></article>
+        </section>
+        <p class="auth-footnote">Waypoint is a browser-only prototype. It is not a production authentication or emergency-location service.</p>
+    </main>
+    <div id="notification" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>
